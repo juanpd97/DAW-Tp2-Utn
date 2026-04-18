@@ -5,7 +5,7 @@ namespace App\Http\Controllers;
 use App\Models\Cliente;
 use Illuminate\Http\Request;
 
-class clienteController extends Controller
+class ClienteController extends Controller
 {
     
     public function listarClientes()

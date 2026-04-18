@@ -64,3 +64,46 @@ If you discover a security vulnerability within Laravel, please send an e-mail t
 ## License
 
 The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+
+## Docker
+
+Para construir y levantar el proyecto con Docker:
+
+```bash
+docker compose build
+docker compose up -d
+```
+
+Si venís de una ejecución previa y cambiaste migraciones, hacé un arranque limpio:
+
+```bash
+docker compose down -v
+docker compose build --no-cache
+docker compose up -d
+```
+
+La aplicación queda disponible en `http://localhost:8000`.
+
+El archivo `testDBTp2.sql` se importa automáticamente al iniciar el contenedor `app` (después de correr migraciones), solo si la tabla `clientes` está vacía.
+
+Variables opcionales:
+
+- `LOAD_TEST_SQL_ON_START=true|false` (default: `true`)
+- `TEST_SQL_PATH=/var/www/html/testDBTp2.sql`
+
+Servicios incluidos:
+
+- `app`: Laravel (PHP 8.2 + Apache)
+- `db`: MySQL 8.4 (puerto host `3307`)
+
+Para detener los contenedores:
+
+```bash
+docker compose down
+```
+
+Para eliminar también el volumen de base de datos:
+
+```bash
+docker compose down -v
+```

@@ -16,12 +16,13 @@ return new class extends Migration
         Schema::create('ventas', function (Blueprint $table) {
             $table->id();
 
-            $table->string('tipoComprobante',50)->unique()->notNull();
+            $table->string('tipoComprobante',50)->unique();
             $table->integer('puntoVenta');
             $table->string('numeroComprobante',50);
             $table->string('cuitCliente',50);
             $table->foreign('cuitCliente')->references('cuit')->on('clientes')->onDelete('cascade'); //hay que eliminar en cascada? (-_-?
             $table->decimal('importe',10,2);
+            $table->date('fecha');
 
             $table->timestamps();
         });

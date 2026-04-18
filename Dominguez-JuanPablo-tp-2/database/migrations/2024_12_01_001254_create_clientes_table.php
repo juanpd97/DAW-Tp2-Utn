@@ -16,12 +16,12 @@ return new class extends Migration
         Schema::create('clientes', function (Blueprint $table) {
             $table->id();
 
-            $table->string('cuit',50)->unique()->notNullable();
-            $table->string('condicionIva',50)->notNullable();
-            $table->string('razonSocial',100)->notNullable();
-            $table->date('alta')->notNullable();
-            $table->string('direccion',255)->notNullable();
-            $table->string('email',100)->notNullable();
+            $table->string('cuit',50)->unique();
+            $table->string('condicionIva',50);
+            $table->string('razonSocial',100);
+            $table->date('alta');
+            $table->string('direccion',255);
+            $table->string('email',100);
 
             $table->timestamps();
 

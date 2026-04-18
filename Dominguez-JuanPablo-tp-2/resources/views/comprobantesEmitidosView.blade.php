@@ -11,44 +11,34 @@
                 <form action="{{route('buscarComprobante')}}" method="GET">
                     <div class="mb-3">
                         <label for="textInput" class="form-label">CUIT:</label>
-                        <input type="text" class="form-control" id="textInput" name="cuitCliente">
+                        <input type="text" class="form-control" id="textInput" name="cuitCliente" value="{{ $filtros['cuitCliente'] ?? '' }}">
                     </div>
                     <div class="mb-3">
                         <label for="startDate" class="form-label">Desde:</label>
-                        <input type="date" class="form-control" id="startDate" name="fechaInicio">
+                        <input type="date" class="form-control" id="startDate" name="fechaInicio" value="{{ $filtros['fechaInicio'] ?? '' }}">
                     </div>
                     <div class="mb-3">
                         <label for="endDate" class="form-label">Hasta:</label>
-                        <input type="date" class="form-control" id="endDate" name="fechaFin">
+                        <input type="date" class="form-control" id="endDate" name="fechaFin" value="{{ $filtros['fechaFin'] ?? '' }}">
                     </div>
                     <button type="submit" class="btn btn-primary">Buscar</button>
-                    <a href="{{route('listarComprobantes')}}" class="btn btn-secondary">Todos los comprobantes</a>
+                    <a href="{{ route('listarComprobantes', ['mostrarTodos' => 1]) }}" class="btn btn-secondary">Todos los comprobantes</a>
+                    <a href="{{ route('listarComprobantes') }}" class="btn btn-outline-secondary">Eliminar filtros</a>
                 </form>
 
                 @if ($noEncontrado)
                     <div class="alert alert-warning mt-3">No se encontraron comprobantes</div>
                 @endif
 
-                @if (isset($comprobante) && $comprobante != null)
-                    @foreach ($comprobante as $comp)
-                        <ul class="list-group mt-3">
-                            <li class="list-group-item">
-                                CUIT Cliente: {{ $comp->cuitCliente }} |
-                                Tipo Comprobante: {{ $comp->tipoComprobante }} |
-                                Punto Venta: {{ $comp->puntoVenta }} |
-                                Número Comprobante: {{ $comp->numeroComprobante }} |
-                                Importe: {{ $comp->importe }} |
-                                Fecha: {{ $comp->fecha }}
-                            </li>
-                        </ul>
-                    @endforeach
-                @endif
-
-                @foreach ($listaComprobantes as $comp)
+                @foreach ($resultados as $comp)
                     <ul class="list-group mt-3">
                         <li class="list-group-item">
-                            CUIT: {{$comp->cuitCliente}} |
-                            Fecha: {{$comp->fecha}}
+                            CUIT Cliente: {{ $comp->cuitCliente }} |
+                            Tipo Comprobante: {{ $comp->tipoComprobante }} |
+                            Punto Venta: {{ $comp->puntoVenta }} |
+                            Número Comprobante: {{ $comp->numeroComprobante }} |
+                            Importe: {{ $comp->importe }} |
+                            Fecha: {{ $comp->fecha }}
                         </li>
                     </ul>
                 @endforeach
