@@ -25,10 +25,18 @@
                     <div class="alert alert-warning mt-3">Cliente no encontrado</div>
                 @endif
 
+                @php
+                    $cuitBuscado = $filtros['unCuit'] ?? '';
+                @endphp
+
                 @foreach ($listaClientes as $cliente)
                     <ul class="list-group mt-3">
                         <li class="list-group-item">
-                            {{ $cliente->cuit }}
+                            @if($cuitBuscado !== '')
+                                {!! preg_replace('/(' . preg_quote($cuitBuscado, '/') . ')/i', '<mark>$1</mark>', e($cliente->cuit)) !!}
+                            @else
+                                {{ $cliente->cuit }}
+                            @endif
                             <a href="{{ route('editarCliente', ['cliente' => $cliente->id]) }}" class="btn btn-primary btn-sm float-end">Editar cliente</a>
                         </li>
                     </ul>

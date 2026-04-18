@@ -30,10 +30,19 @@
                     <div class="alert alert-warning mt-3">No se encontraron comprobantes</div>
                 @endif
 
+                @php
+                    $cuitBuscado = $filtros['cuitCliente'] ?? '';
+                @endphp
+
                 @foreach ($resultados as $comp)
                     <ul class="list-group mt-3">
                         <li class="list-group-item">
-                            CUIT Cliente: {{ $comp->cuitCliente }} |
+                            CUIT Cliente:
+                            @if($cuitBuscado !== '')
+                                {!! preg_replace('/(' . preg_quote($cuitBuscado, '/') . ')/i', '<mark>$1</mark>', e($comp->cuitCliente)) !!}
+                            @else
+                                {{ $comp->cuitCliente }}
+                            @endif |
                             Tipo Comprobante: {{ $comp->tipoComprobante }} |
                             Punto Venta: {{ $comp->puntoVenta }} |
                             Número Comprobante: {{ $comp->numeroComprobante }} |
